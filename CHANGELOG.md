@@ -4,6 +4,14 @@ Every change to Yomikata, newest first. Each version lists what was added, chang
 
 Versions before 1.2 weren't numbered when they were released. Their numbers (1.0 and 1.1) were assigned afterwards so the history reads in order.
 
+## 1.39 (1 December 2026)
+
+### Added
+- **Word reading** on the Kana tab: read a real word or phrase and type how it sounds in romaji. Three levels: short words (2–3 kana), longer words (4 or more) and whole phrases from the phrasebook, with hiragana, katakana or both for words. Words come from the Most common words lists (600 in total) and the phrasebook (33 kana-only phrases).
+- **Forgiving answers:** long vowels can be typed either way (koohii, kohii, kōhī), Hepburn or kunrei spellings both count (shi or si, tsu or tu, ji or zi), は and を in phrases can be typed wa or ha and o or wo, and spaces and capitals are ignored. Small っ must still be doubled (kitte, not kite).
+- **Feedback:** a wrong answer shows the word split into syllables with the first mistake highlighted, the correct reading and the meaning, and plays it. “Show me” reveals the answer.
+- 10 words per round, a best score for each level and script, and missed words come back first. Like the kanji quiz, it takes over the Kana tab while it runs; Enter checks and moves on.
+
 ## 1.38 (21 November 2026)
 
 ### Changed

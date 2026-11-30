@@ -467,6 +467,20 @@ button,a,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:tra
 #kq .explain{min-height:118px}
 #kq .qtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 4px}
 .kjgrid button{content-visibility:auto;contain-intrinsic-size:auto 56px}
+#kana.wrmode>*:not(#wr){display:none!important}
+#wr{text-align:left;padding:14px}
+#wr .wrtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+#wr .wrq{font-family:var(--serif);font-size:clamp(30px,9vw,44px);text-align:center;margin:8px 0 10px;line-height:1.3;word-break:keep-all}
+#wr input{box-sizing:border-box;width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);text-align:center}
+#wr input:focus{border-color:var(--ai);outline:none}
+#wr input.ok{border-color:var(--kata)}#wr input.bad{border-color:var(--shu)}
+#wr .wrrow{display:flex;gap:8px;margin-top:10px}#wr .wrrow .btn{flex:1}
+#wr .wrres{min-height:92px;margin-top:10px}
+#wr .syl{display:inline-block;padding:2px 5px;margin:1px;border-radius:6px;background:var(--ai-soft);font-size:16px}
+#wr .syl.bad{background:#FCEBEB;color:#791F1F;font-weight:700}
+@media(prefers-color-scheme:dark){#wr .syl.bad{background:#791F1F;color:#FCEBEB}}
+#wr .wrset{display:grid;gap:10px;margin:8px 0}
+#wr .wrset .seg button{flex:1;font-size:14px;padding-left:4px;padding-right:4px}
 /* Kana */
 .kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px}
 .kgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -567,7 +581,7 @@ footer a{color:inherit}
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand">読み方 <span class="ver">v1.38</span> <small>Yomikata · learn to read Japanese</small></div>
+  <div class="brand">読み方 <span class="ver">v1.39</span> <small>Yomikata · learn to read Japanese</small></div>
 </div></header>
 <nav class="tabbar" aria-label="Sections">
   <button data-tab="kana"><i>あ</i><span>Kana</span></button>
@@ -781,13 +795,15 @@ footer a{color:inherit}
   </div>
 </section>
 <section id="kana" class="stack" hidden>
-  <p class="use"><b>Use this first,</b> until you can read every hiragana and katakana without looking at the romaji. Come back for a quick quiz whenever a character slips, or take the Challenge test once the chart feels easy. Tap any character to hear it and see which kanji it grew from; “Show kanji origins” puts them on the whole chart.</p>
+  <div id="wr" class="panel quiz" hidden></div>
+  <p class="use"><b>Use this first,</b> until you can read every hiragana and katakana without looking at the romaji. Come back for a quick quiz whenever a character slips, take the Challenge test once the chart feels easy, then Word reading to read real words. Tap any character to hear it and see which kanji it grew from; “Show kanji origins” puts them on the whole chart.</p>
   <div class="row">
     <div class="seg" role="group" aria-label="Alphabet">
       <button data-kset="h" aria-pressed="true">Hiragana</button><button data-kset="k" aria-pressed="false">Katakana</button>
     </div>
     <button class="btn" id="quizBtn">Quiz me</button>
     <button class="btn ghost" id="ctBtn">Challenge test</button>
+    <button class="btn" id="wrBtn">Word reading ⌨︎</button>
     <button class="btn ghost" id="sideBtn">Side by side あ ア</button>
     <button class="btn ghost" id="origBtn" aria-pressed="false">Show kanji origins</button>
     <span class="muted" id="kprog"></span>
@@ -1050,7 +1066,7 @@ footer a{color:inherit}
 </section>
 </main>
 
-<footer><b>Yomikata version 1.38.</b> Stroke order: <a href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, used under CC BY-SA 3.0. Everyday kanji ranking: kanji-frequency by Dmitry Shpika (CC BY 4.0) and FrequencyWords by Hermit Dave. Dictionary data: JMdict and KANJIDIC2 by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, used under CC BY-SA 4.0, via jmdict-simplified. Audio uses your device’s built-in voices.</footer>
+<footer><b>Yomikata version 1.39.</b> Stroke order: <a href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, used under CC BY-SA 3.0. Everyday kanji ranking: kanji-frequency by Dmitry Shpika (CC BY 4.0) and FrequencyWords by Hermit Dave. Dictionary data: JMdict and KANJIDIC2 by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, used under CC BY-SA 4.0, via jmdict-simplified. Audio uses your device’s built-in voices.</footer>
 
 <div class="overlay" id="overlay" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -1074,7 +1090,7 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 Object.defineProperty(Array.prototype,'shuffled',{value:function(){for(let i=this.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=this[i];this[i]=this[j];this[j]=t}return this}});
-const PFX='yk:',APPVER='1.38';
+const PFX='yk:',APPVER='1.39';
 const ymd=(t=new Date())=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const ACT=new Set(['deck','plan','gram','known','ffScore','enScore','lsHist','act']);
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}
@@ -2258,7 +2274,7 @@ $('#moreBtn').onclick=openMore;$('#moreX').onclick=closeMore;
 $('#moreOv').addEventListener('click',e=>{if(e.target.id==='moreOv'){closeMore();return}const b=e.target.closest('[data-tab]');if(b){closeMore()}});
 /* ---------- tabs ---------- */
 let SCR=store.get('scroll',{}),curTab=null,booted=false,scT;
-function show(tab,top){if(tab!=='kanji'&&document.getElementById('kanji')&&$('#kanji').classList.contains('quizzing')){$('#kq').hidden=true;$('#kanji').classList.remove('quizzing')}if(booted&&curTab)SCR[curTab]=window.scrollY;$$('main>section').forEach(s=>s.hidden=s.id!==tab);$$('.tabbar [data-tab], .moresheet [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));{const mb=document.getElementById('moreBtn');if(mb)mb.setAttribute('aria-current',['today','practice','numbers','plan','start'].includes(tab)?'page':'false')}store.set('tab',tab);curTab=tab;if(top)SCR[tab]=0;store.set('scroll',SCR);const y=SCR[tab]||0;window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
+function show(tab,top){if(tab!=='kana'&&document.getElementById('kana')&&$('#kana').classList.contains('wrmode')){$('#wr').hidden=true;$('#kana').classList.remove('wrmode')}if(tab!=='kanji'&&document.getElementById('kanji')&&$('#kanji').classList.contains('quizzing')){$('#kq').hidden=true;$('#kanji').classList.remove('quizzing')}if(booted&&curTab)SCR[curTab]=window.scrollY;$$('main>section').forEach(s=>s.hidden=s.id!==tab);$$('.tabbar [data-tab], .moresheet [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));{const mb=document.getElementById('moreBtn');if(mb)mb.setAttribute('aria-current',['today','practice','numbers','plan','start'].includes(tab)?'page':'false')}store.set('tab',tab);curTab=tab;if(top)SCR[tab]=0;store.set('scroll',SCR);const y=SCR[tab]||0;window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y))}
 window.addEventListener('scroll',()=>{if(!booted||!curTab)return;clearTimeout(scT);scT=setTimeout(()=>{SCR[curTab]=window.scrollY;store.set('scroll',SCR)},250)},{passive:true});
 $$('.tabbar [data-tab], .moresheet [data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));
 function goTo(b){if(b.dataset.go==='grammar'){const v=b.dataset.pmq?'particles':(b.dataset.vpq||b.dataset.vfq)?'verbs':b.dataset.gterms?'terms':'lessons';setTimeout(()=>setGv(v,true),0)}if(b.dataset.vfq)setTimeout(()=>{const m=document.getElementById('vfP');if(m){m.open=true;m.scrollIntoView({block:'start'})}},80);if(b.dataset.vpq)setTimeout(()=>{const m=document.getElementById('vpP');if(m)m.scrollIntoView({block:'start'})},80);if(b.dataset.pmq)setTimeout(()=>{const m=document.getElementById('pmapP');if(m)m.scrollIntoView({block:'start'})},80);if(b.dataset.wm2)setTimeout(()=>setWm(b.dataset.wm2),0);if(b.dataset.mcl2)setTimeout(()=>{mcList=b.dataset.mcl2;mcGrp='1';renderMC()},0);if(b.dataset.kg)setTimeout(()=>{kgroup=b.dataset.kg;$$('#kchips .chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===kgroup));renderKgrid()},0);if(b.dataset.add)setTimeout(()=>{const d=$('#addOwn');d.open=true;d.scrollIntoView({block:'start'})},50);if(b.dataset.set)setKset(b.dataset.set);if(b.dataset.pt)setPt(b.dataset.pt);if(b.dataset.gw)setGram(b.dataset.gw,null);show(b.dataset.go);if(b.dataset.gw)setTimeout(()=>$('#gWeeks').scrollIntoView({block:'start'}),0);if(b.dataset.ph){if(b.dataset.ph==='intro')setPm('intro');else{setPm('book');sitSel=b.dataset.ph;renderSit()}}if(b.dataset.ns)setTimeout(()=>$('#'+b.dataset.ns).scrollIntoView({block:'start'}),0)}
@@ -2357,6 +2373,63 @@ function nextQ(){
   });
   box.scrollIntoView({block:'nearest'});
 }
+
+
+/* ---------- word reading: read it, type the romaji ---------- */
+let wr=null;
+const WRL={s:'Short words',l:'Longer words',p:'Phrases'},WRS={h:'Hiragana',k:'Katakana',b:'Both'};
+let wrLv=store.get('wrLv','s'),wrSc=store.get('wrSc','b');
+const isKanaOnly=s=>/^[\u3041-\u3096\u30a1-\u30fcー、。！？!? ・]+$/.test(s);
+function wrPool(){let L=[];
+  if(wrLv==='p'){const seen=new Set();SIT.forEach(s=>s[2].forEach(p=>{const j=p[0].replace(/[！!]$/,'');if(!isKanaOnly(j)||j.includes('・')||seen.has(j)||j.replace(/[、。？ ]/g,'').length<4)return;seen.add(j);L.push({jp:j,rom:[p[2]],en:p[3]})}))}
+  else{const ids=[...(wrSc!=='k'?MC.h:[]),...(wrSc!=='h'?MC.t:[])];ids.forEach(i=>{const w=W[i];if(!w||!isKanaOnly(w.kana))return;const n=[...w.kana].length;if(n<2)return;if(wrLv==='s'&&n>3)return;if(wrLv==='l'&&n<4)return;const main=w.kj&&!w.uk?w.kj:w.kana;if(main!==w.kana&&!w.uk)return;L.push({jp:w.kana,rom:[],en:w.gl[0]})})}
+  if(wrLv==='p'&&wrSc==='k'){const kk=L.filter(x=>/[\u30a1-\u30fc]/.test(x.jp));if(kk.length>=10)L=kk}
+  return L}
+function wrCanon(s){s=s.toLowerCase().normalize('NFC').replace(/ā/g,'aa').replace(/ī/g,'ii').replace(/ū/g,'uu').replace(/ē/g,'ee').replace(/ō/g,'ou').replace(/â/g,'aa').replace(/î/g,'ii').replace(/û/g,'uu').replace(/ê/g,'ee').replace(/ô/g,'ou');
+  s=s.replace(/[^a-z]/g,'');
+  s=s.replace(/cch/g,'tch').replace(/tch/g,'tty').replace(/sh/g,'sy').replace(/syi/g,'si').replace(/ch/g,'ty').replace(/tyi/g,'ti').replace(/tsu/g,'tu').replace(/fu/g,'hu').replace(/jy/g,'j').replace(/j/g,'zy').replace(/zyi/g,'zi').replace(/wo/g,'o');
+  s=s.replace(/ou|oo/g,'o').replace(/uu/g,'u').replace(/aa/g,'a').replace(/ii/g,'i').replace(/ee|ei/g,'e').replace(/nn/g,'n');
+  return s}
+function wrVariants(it){const base=romaji(it.jp.replace(/[、。？！!? ]/g,''));const out=new Set([wrCanon(base),...it.rom.map(wrCanon)]);
+  const parts=it.jp.replace(/[、。？！!? ]/g,'');if(/[はへを]/.test(parts)){const alt=romaji(parts.replace(/は/g,'わ').replace(/へ/g,'え').replace(/を/g,'お'));out.add(wrCanon(alt))}
+  return out}
+function wrUnits(s){const u=[];const t=[...s.replace(/[、。？！!? ]/g,'')];for(let i=0;i<t.length;i++){let c=t[i];if(/[っッ]/.test(c)&&i+1<t.length){c+=t[++i]}while(i+1<t.length&&/[ゃゅょャュョァィゥェォー]/.test(t[i+1]))c+=t[++i];u.push(c)}return u}
+function wrStart(){const pool=wrPool().shuffled();if(pool.length<5){toast('Not enough words for this choice. Try another level.');return}
+  const miss=new Set(store.get('wrMiss',[]));const first=pool.filter(x=>miss.has(x.jp)).slice(0,4);const rest=pool.filter(x=>!first.includes(x)).slice(0,10-first.length);
+  wr={qs:[...first,...rest].shuffled(),i:0,right:0,done:false};$('#kana').classList.add('wrmode');window.scrollTo(0,0);wrNext()}
+function wrSetup(){$('#wr').hidden=false;$('#kana').classList.add('wrmode');window.scrollTo(0,0);const best=store.get('wrBest',{});
+  $('#wr').innerHTML=`<div class="wrtop"><b style="font-size:18px">Word reading</b><button class="go" data-wrquit>Close</button></div>
+  <p class="muted small" style="margin:0">Read a real word or phrase and type how it sounds in romaji, such as ありがとう → arigatou. Long vowels can be typed either way (koohii, kōhī), and spaces and capitals don’t matter.</p>
+  <div class="wrset"><div class="seg" role="group" aria-label="Level">${Object.entries(WRL).map(([k,v])=>`<button data-wrl="${k}" aria-pressed="${k===wrLv}">${v}</button>`).join('')}</div>
+  <div class="seg" role="group" aria-label="Script" ${wrLv==='p'?'hidden':''}>${Object.entries(WRS).map(([k,v])=>`<button data-wrs="${k}" aria-pressed="${k===wrSc}">${v}</button>`).join('')}</div></div>
+  <p class="muted small" style="margin:0 0 10px">${wrLv==='p'?'Phrases from the phrasebook, mostly hiragana. ':''}${wrPool().length} to choose from. Best score here: ${best[wrLv+wrSc]!=null?best[wrLv+wrSc]+' of 10':'none yet'}. Use the English keyboard to type.</p>
+  <button class="btn" id="wrGo" style="width:100%">Start 10 words</button>`;
+  $$('[data-wrl]').forEach(b=>b.onclick=()=>{wrLv=b.dataset.wrl;store.set('wrLv',wrLv);wrSetup()});$$('[data-wrs]').forEach(b=>b.onclick=()=>{wrSc=b.dataset.wrs;store.set('wrSc',wrSc);wrSetup()});
+  $('#wrGo').onclick=wrStart;$('[data-wrquit]').onclick=wrQuit}
+function wrQuit(){$('#wr').hidden=true;$('#kana').classList.remove('wrmode');wr=null;window.scrollTo(0,0)}
+function wrNext(){const box=$('#wr');if(wr.i>=wr.qs.length){const best=store.get('wrBest',{}),k=wrLv+wrSc;best[k]=Math.max(best[k]||0,wr.right);store.set('wrBest',best);
+    box.innerHTML=`<div class="wrtop"><b style="font-size:18px">${wr.right} of ${wr.qs.length} correct</b><button class="go" data-wrquit>Close</button></div><p class="muted" style="margin:6px 0 12px">Best for ${WRL[wrLv].toLowerCase()}, ${WRS[wrSc].toLowerCase()}: ${best[k]} of 10. Words you missed come back first next time.</p><div class="wrrow"><button class="btn" id="wrAgain">Again</button><button class="btn ghost" id="wrSet">Change level</button></div>`;
+    $('#wrAgain').onclick=wrStart;$('#wrSet').onclick=wrSetup;$('[data-wrquit]').onclick=wrQuit;return}
+  const it=wr.qs[wr.i];wr.done=false;
+  box.innerHTML=`<div class="wrtop"><span class="muted small">${wr.i+1} of ${wr.qs.length} · ${WRL[wrLv]}</span><button class="go" data-wrquit>Stop</button></div>
+  <div class="wrq">${esc(it.jp)}</div>
+  <input id="wrIn" type="text" inputmode="latin" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Type it in romaji" aria-label="Type the reading in romaji">
+  <div class="wrrow"><button class="btn" id="wrCheck">Check</button><button class="btn ghost" id="wrSkip">Show me</button></div>
+  <div class="wrres" id="wrRes"></div>`;
+  const inp=$('#wrIn');try{inp.focus({preventScroll:true})}catch(e){}
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(wr.done)wrAdvance();else wrCheck(false)}});
+  $('#wrCheck').onclick=()=>{if(wr.done)wrAdvance();else wrCheck(false)};$('#wrSkip').onclick=()=>{if(!wr.done)wrCheck(true)};$('[data-wrquit]').onclick=wrQuit}
+function wrAdvance(){wr.i++;wrNext()}
+function wrCheck(giveUp){const it=wr.qs[wr.i],inp=$('#wrIn'),typed=inp.value.trim();if(!typed&&!giveUp){inp.focus({preventScroll:true});return}
+  const ok=!giveUp&&wrVariants(it).has(wrCanon(typed));wr.done=true;if(ok)wr.right++;
+  const miss=new Set(store.get('wrMiss',[]));if(ok)miss.delete(it.jp);else miss.add(it.jp);store.set('wrMiss',[...miss].slice(-200));
+  inp.classList.add(ok?'ok':'bad');inp.readOnly=true;
+  const units=wrUnits(it.jp);let pos=0,bad=-1;const tn=typed.toLowerCase().replace(/ā/g,'aa').replace(/ī/g,'ii').replace(/ū/g,'uu').replace(/ē/g,'ee').replace(/ō/g,'ou').replace(/[^a-z]/g,'');
+  if(!ok){for(let k=0;k<units.length;k++){const r=romaji(units[k]).replace(/[^a-z]/g,'');if(tn.startsWith(r,pos)){pos+=r.length}else{bad=k;break}}}
+  const disp=it.rom[0]||romaji(it.jp.replace(/[、。？！!? ]/g,''));
+  $('#wrRes').innerHTML=`<p style="margin:0 0 4px"><b style="color:${ok?'var(--kata)':'var(--shu)'}">${ok?'Correct':giveUp?'Here’s how it reads':'Not quite'}</b> · ${esc(disp)} <span class="muted">· ${esc(it.en)}</span></p>${ok?'':`<div>${units.map((u,k)=>`<span class="syl${k===bad?' bad':''}">${esc(u)} ${esc(romaji(u))}</span>`).join('')}</div>${bad>=0&&!giveUp?`<p class="muted small" style="margin:4px 0 0">Check ${esc(units[bad])}: it reads ${esc(romaji(units[bad]))}.</p>`:''}`}`;
+  $('#wrCheck').textContent=wr.i+1<wr.qs.length?'Next':'See score';$('#wrSkip').disabled=true;speak(it.jp,'ja');try{$('#wrCheck').focus({preventScroll:true})}catch(e){}}
+$('#wrBtn').onclick=wrSetup;
 
 /* ---------- challenge test ---------- */
 const LOOK=['さちき','ねれわ','ぬめあお','はほけ','るろ','こいりに','うらつ','そて','まもよ','くへし','なたた','ぼぽほ','ばぱは','ぶぷふ','ぴびひ','ぺべへ','ゆよ','やせ','んそ','シツ','ソンリ','クタケ','ワウフ','チテナ','コユロ','スヌヲ','マア','ハヘ','ニミ','セサ','ノメ','ルレ','カガ','ヒビピ','ホボポ','オネ','エユ','キモ','トド'];
