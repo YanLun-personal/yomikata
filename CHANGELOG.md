@@ -4,6 +4,17 @@ Every change to Yomikata, newest first. Each version lists what was added, chang
 
 Versions before 1.2 weren't numbered when they were released. Their numbers (1.0 and 1.1) were assigned afterwards so the history reads in order.
 
+## 1.40 (1 December 2026)
+
+### Added
+- **Quizzes**, a single area for every quiz (More, then Quizzes; it replaces Practice). The **All quizzes** view shows a card for each quiz, grouped into Reading, Grammar, and Words and phrases, each with your progress or best score. Tap a card to start that quiz wherever it lives. My words, Listening and Faux amis (both lists together) are the other three views.
+- **Daily mix:** 10 questions in one go from kana, kanji readings, particles, verb pairs, replies and word meanings, picking the items you get wrong most. Answers count towards each quiz’s own dots. Today suggests it first.
+- **What do you say back?:** 28 everyday situations (someone says 行ってきます, you leave work early, a waiter asks if you’re ready to order, you didn’t catch something), pick the right reply from four.
+- **Kanji word reading:** the Word reading format with the most common kanji words (Top 50, 51–150, 151–300): read 会社 and type kaisha. Also on the Kanji tab as “Word reading ⌨︎”.
+
+### Changed
+- Word reading now runs inside Quizzes; the Kana tab button still opens it.
+
 ## 1.39 (1 December 2026)
 
 ### Added
