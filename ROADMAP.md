@@ -1,6 +1,6 @@
 # Yomikata roadmap
 
-Pending improvements for Yomikata, as of 18 October 2026. The app is **Yomikata v1.41**. Yomikata 2 has been retired; all updates now go to Yomikata only. Pick any item by its number and ask Claude to build it. Numbers stay fixed, so a finished item keeps its number.
+Pending improvements for Yomikata, as of 18 October 2026. The app is **Yomikata v1.42**. Yomikata 2 has been retired; all updates now go to Yomikata only. Pick any item by its number and ask Claude to build it. Numbers stay fixed, so a finished item keeps its number.
 
 ## Next up: recorded audio
 
@@ -98,4 +98,4 @@ Finished work is recorded version by version in `CHANGELOG.md`.
 - Performance: pause the verb demo and once-a-minute refreshes when not visible; build Grammar views only when opened; apply the quiz focus mode to the kana, particle, verb pairs and words quizzes if they feel laggy too.
 - Word reading, mode 2 (not built): hear a word and type it in kana with the Japanese keyboard.
 - More quizzes considered: Sentence builder (tap chunks into order), Make the verb form (typed), Counting quiz (三本, 六人, 八分).
-- More scenarios: café and convenience store, shopping and fitting rooms, hotel check-in, train tickets and asking the way, doctor or pharmacy, meeting a colleague.
+- Scenarios built (v1.42): restaurant, café, convenience store, shopping, hotel, train and directions, doctor and pharmacy, at work. Possible next: post office, hair salon, taxi, making friends, phone calls.

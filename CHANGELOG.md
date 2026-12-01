@@ -4,6 +4,19 @@ Every change to Yomikata, newest first. Each version lists what was added, chang
 
 Versions before 1.2 weren't numbered when they were released. Their numbers (1.0 and 1.1) were assigned afterwards so the history reads in order.
 
+## 1.42 (2 December 2026)
+
+### Added
+- **Seven more scenarios,** each walked through step by step with what you’ll hear and what you can say back:
+  - **Café** (7 steps): ordering at the counter, size and hot or iced, eat in or take away, points cards, collecting your drink.
+  - **Convenience store** (7 steps): bags, heating food, chopsticks, paying, and the age-check screen for alcohol.
+  - **Shopping** (7 steps): “just looking”, asking for sizes and colours, trying on, deciding, gift wrapping and tax-free.
+  - **Hotel** (6 steps): checking in, your details, room information, requests, problems and checking out.
+  - **Train and directions** (6 steps): tickets, Shinkansen seats, platforms, announcements, asking the way and missed stops.
+  - **Doctor and pharmacy** (5 steps): reception, symptoms, since when, allergies and medicine, and the pharmacy.
+  - **At work** (6 steps): first meetings, business cards, mornings, asking for help, thanks and going home.
+- Tap the scenario name (▾) to switch between all eight; the app remembers the one you last used. Every scenario has its own **Practise** role-play, and the Quizzes card is now **Scenario role-play** for whichever scenario you last opened.
+
 ## 1.41 (1 December 2026)
 
 ### Added
