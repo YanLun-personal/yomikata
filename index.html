@@ -494,6 +494,28 @@ button,a,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:tra
 @media(prefers-color-scheme:dark){#wr .syl.bad{background:#791F1F;color:#FCEBEB}}
 #wr .wrset{display:grid;gap:10px;margin:8px 0}
 #wr .wrset .seg button{flex:1;font-size:14px;padding-left:4px;padding-right:4px}
+.scnhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.scndots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 2px}
+.scndots button{width:22px;height:8px;border-radius:4px;border:0;background:var(--line);padding:0;cursor:pointer}
+.scndots button[aria-current="true"]{background:var(--ai)}
+.scnstep h3{margin:6px 0 2px;font-size:19px}
+.scnlab{font-size:13px;font-weight:700;margin:12px 0 4px;letter-spacing:.02em}
+.scnlab.staff{color:var(--shu)}.scnlab.you{color:var(--kata)}
+.scnline{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:9px 11px;margin-bottom:6px;background:var(--card)}
+.scnline.staff{border-left:4px solid var(--shu)}.scnline.you{border-left:4px solid var(--kata)}
+.scnline .pj{font-size:19px}
+.scnline .sr{font-size:13px;color:var(--muted)}
+.scnline .se{font-size:15px}
+.scnline .sn{grid-column:1/-1;font-size:13px;color:var(--muted)}
+.scnline .sbtns{grid-row:1/3;grid-column:2;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.scntip{font-size:14px;background:var(--ai-soft);border-radius:10px;padding:8px 10px;margin-top:8px}
+.scnnav{display:flex;gap:8px;margin-top:12px}.scnnav .btn{flex:1}
+#phrases.scnmode>.use{display:none}
+#phrases>.seg button{font-size:14px;padding-left:6px;padding-right:6px}
+.scnline{padding:6px 8px 6px 10px;margin-bottom:5px;grid-template-columns:1fr auto;align-items:center}.scnline .pj{font-size:18px;line-height:1.3}.scnline .sr{font-size:13px;line-height:1.35}.scnline .sr .se{font-size:13px;color:var(--ink)}.scnline .sn{font-size:12px;color:var(--muted);margin-top:2px}.scnline .si{color:var(--ai)}.scnline .st{cursor:pointer}
+.scnline .sbtns{grid-row:1;flex-direction:row;gap:4px}.scnline .sbtns button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:14px;color:var(--ai);padding:0}
+.scnmore{font-size:13px;margin:0 0 4px}.scnlab{margin:8px 0 4px}.scnstep h3{margin:2px 0 0;font-size:18px}.scntip{font-size:13px;padding:6px 9px;margin-top:6px}.scnnav{margin-top:8px;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);background:var(--card);padding:8px 0 2px;z-index:2}
+#ph-scn .panel{padding:12px 14px}
 /* Kana */
 .kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px}
 .kgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -594,7 +616,7 @@ footer a{color:inherit}
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand">読み方 <span class="ver">v1.40</span> <small>Yomikata · learn to read Japanese</small></div>
+  <div class="brand">読み方 <span class="ver">v1.41</span> <small>Yomikata · learn to read Japanese</small></div>
 </div></header>
 <nav class="tabbar" aria-label="Sections">
   <button data-tab="kana"><i>あ</i><span>Kana</span></button>
@@ -964,8 +986,10 @@ footer a{color:inherit}
   <p class="muted small">These cover most of the beginner (JLPT N5) grammar in the order of the 8-week plan, plus casual speech as an extra. For full lessons and exercises, pair them with Genki I or Tae Kim’s Guide.</p>
 </section>
 <section id="phrases" class="stack" hidden>
-  <p class="use"><b>Use this when</b> you need something to say. The phrasebook has ready-made phrases for everyday situations, Self-intro builds your self-introduction, and Search finds real example sentences or opens a translator for anything else.</p>
-  <div class="seg" role="group" aria-label="Phrases mode"><button data-pm="book" aria-pressed="true">Phrasebook</button><button data-pm="intro" aria-pressed="false">Self-intro</button><button data-pm="search" aria-pressed="false">Search</button></div>
+  <p class="use"><b>Use this when</b> you need something to say. The phrasebook has ready-made phrases for everyday situations, Self-intro builds your self-introduction, and Search finds real example sentences or opens a translator for anything else. Scenarios walks you through a real situation step by step: what you’ll hear, and what you can say back.</p>
+  <div class="seg" role="group" aria-label="Phrases mode"><button data-pm="scn" aria-pressed="false">Scenarios</button><button data-pm="book" aria-pressed="true">Phrasebook</button><button data-pm="intro" aria-pressed="false">Self-intro</button><button data-pm="search" aria-pressed="false">Search</button></div>
+  <div id="ph-scn" class="stack" hidden></div>
+
   <div id="ph-book" class="stack">
     <p class="muted small" style="margin:0">Tap a phrase to hear it, then say it aloud. Phrases tagged <span class="heard">You’ll hear</span> are what Japanese staff or strangers say to you, with how to reply.</p>
 <div class="panel" style="padding:12px 14px"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:15px">Colour-coded sentences</b><label class="chk"><input type="checkbox" data-cctoggle checked> On</label></div><div id="ccLegP"></div><p class="muted small" style="margin:6px 0 0">Each colour shows a part’s job in the sentence, the same colours as the Particle map. The small highlighted kana are the particles that mark it.</p></div>
@@ -1080,7 +1104,7 @@ footer a{color:inherit}
 </section>
 </main>
 
-<footer><b>Yomikata version 1.40.</b> Stroke order: <a href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, used under CC BY-SA 3.0. Everyday kanji ranking: kanji-frequency by Dmitry Shpika (CC BY 4.0) and FrequencyWords by Hermit Dave. Dictionary data: JMdict and KANJIDIC2 by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, used under CC BY-SA 4.0, via jmdict-simplified. Audio uses your device’s built-in voices.</footer>
+<footer><b>Yomikata version 1.41.</b> Stroke order: <a href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, used under CC BY-SA 3.0. Everyday kanji ranking: kanji-frequency by Dmitry Shpika (CC BY 4.0) and FrequencyWords by Hermit Dave. Dictionary data: JMdict and KANJIDIC2 by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, used under CC BY-SA 4.0, via jmdict-simplified. Audio uses your device’s built-in voices.</footer>
 
 <div class="overlay" id="overlay" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -1104,7 +1128,7 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 Object.defineProperty(Array.prototype,'shuffled',{value:function(){for(let i=this.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=this[i];this[i]=this[j];this[j]=t}return this}});
-const PFX='yk:',APPVER='1.40';
+const PFX='yk:',APPVER='1.41';
 const ymd=(t=new Date())=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const ACT=new Set(['deck','plan','gram','known','ffScore','enScore','lsHist','act']);
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}
@@ -1894,9 +1918,39 @@ function renderIntro(){
 $('#iName').value=store.get('iName','');$('#iName').addEventListener('change',()=>store.set('iName',$('#iName').value));
 $('#iPlay').onclick=()=>speak(renderIntro.text,'ja');
 renderIntro();renderSit();
-function setPm(m){$$('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===m));['book','intro','search'].forEach(x=>$('#ph-'+x).hidden=x!==m);store.set('pm',m)}
+function setPm(m){$$('[data-pm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pm===m));['scn','book','intro','search'].forEach(x=>$('#ph-'+x).hidden=x!==m);$('#phrases').classList.toggle('scnmode',m==='scn');store.set('pm',m);if(m==='scn'&&window.renderScn)renderScn()}
 $$('[data-pm]').forEach(b=>b.onclick=()=>setPm(b.dataset.pm));setPm(store.get('pm','book'));
 
+
+
+/* ---------- scenarios ---------- */
+const SCN=[["restaurant", "Restaurant", "食", [["You walk in", "Staff greet you the moment the door opens, often several of them at once.", [["いらっしゃいませ", "irasshaimase", "Welcome.", "The standard greeting in every shop and restaurant."], ["いらっしゃいませ、こんにちは", "irasshaimase, konnichiwa", "Welcome, hello.", "A slightly friendlier version."], ["毎度ありがとうございます", "maido arigatō gozaimasu", "Thank you as always.", "Said to regulars."]], [["(a nod or a smile)", "", "No words needed.", "Customers don’t usually reply to いらっしゃいませ."], ["こんにちは", "konnichiwa", "Hello.", "Fine if you want to say something."]], "いらっしゃいませ is a welcome, not a question, so silence is perfectly polite."], ["How many people?", "A member of staff asks how many are in your group.", [["何名様ですか", "nanmei-sama desu ka", "How many people?", "The usual question."], ["何名様でしょうか", "nanmei-sama deshō ka", "How many people, may I ask?", "A softer version."], ["お一人様ですか", "ohitori-sama desu ka", "Just one person?", "When you arrive alone."]], [["一人です", "hitori desu", "One.", "Or hold up one finger."], ["二人です", "futari desu", "Two.", ""], ["三人です", "sannin desu", "Three.", "From three, it’s number + 人 (nin)."], ["予約した田中です", "yoyaku shita Tanaka desu", "I have a booking under Tanaka.", "Swap in your name."]], "Counting people is irregular for 1 and 2: 一人 (hitori), 二人 (futari), then 三人 (sannin), 四人 (yonin)."], ["Where to sit", "You may be asked to choose a seat.", [["カウンター席とテーブル席、どちらがよろしいですか", "kauntā-seki to tēburu-seki, dochira ga yoroshii desu ka", "Counter or table, which would you prefer?", ""], ["お好きな席へどうぞ", "osuki na seki e dōzo", "Sit anywhere you like.", ""]], [["テーブル席でお願いします", "tēburu-seki de onegai shimasu", "A table, please.", ""], ["カウンターで大丈夫です", "kauntā de daijōbu desu", "The counter is fine.", ""], ["どちらでもいいです", "dochira demo ii desu", "Either is fine.", ""]], ""], ["Being shown to the table", "Staff lead you to your seat.", [["こちらへどうぞ", "kochira e dōzo", "This way, please.", ""], ["こちらのお席へどうぞ", "kochira no oseki e dōzo", "Please take this seat.", ""]], [["はい", "hai", "Okay.", "Just follow, with a small nod."], ["ありがとうございます", "arigatō gozaimasu", "Thank you.", ""]], ""], ["Menu and water", "You get a menu and usually free water or tea.", [["メニューをどうぞ", "menyū o dōzo", "Here’s the menu.", ""], ["お冷やです", "ohiya desu", "Here’s some water.", "お冷や is the polite word for cold water in restaurants."], ["お決まりになりましたら、お呼びください", "okimari ni narimashitara, oyobi kudasai", "Please call me when you’ve decided.", ""]], [["はい", "hai", "Okay.", ""], ["ありがとうございます", "arigatō gozaimasu", "Thank you.", ""]], "Water and green tea are usually free. Many places have a call button on the table instead of calling out."], ["Calling the staff", "When you’re ready, you call someone over.", [["はい、ただいま", "hai, tadaima", "Yes, coming right away.", "In reply to your すみません."], ["少々お待ちください", "shōshō omachi kudasai", "Just a moment, please.", ""]], [["すみません！", "sumimasen!", "Excuse me!", "Said clearly, with a hand raised. Not rude at all in Japan."]], "Don’t wait to be noticed: calling すみません is normal and expected."], ["Ordering", "Staff take your order.", [["ご注文はお決まりですか", "gochūmon wa okimari desu ka", "Are you ready to order?", ""], ["ご注文をお伺いします", "gochūmon o oukagai shimasu", "I’ll take your order.", "More formal."]], [["これをください", "kore o kudasai", "This one, please.", "While pointing at the menu."], ["ラーメンを二つお願いします", "rāmen o futatsu onegai shimasu", "Two ramen, please.", "Item + を + number + お願いします."], ["おすすめは何ですか", "osusume wa nan desu ka", "What do you recommend?", ""], ["もう少し待ってください", "mō sukoshi matte kudasai", "A little longer, please.", "If you’re not ready."]], "For numbers of things, use 一つ (hitotsu), 二つ (futatsu), 三つ (mittsu)."], ["Questions about your order", "Staff may check details.", [["大盛りにしますか", "ōmori ni shimasu ka", "Would you like a large portion?", "Common at ramen and rice places."], ["お飲み物はいかがですか", "onomimono wa ikaga desu ka", "Anything to drink?", ""], ["ご注文は以上でよろしいですか", "gochūmon wa ijō de yoroshii desu ka", "Will that be everything?", ""]], [["普通でお願いします", "futsū de onegai shimasu", "Regular size, please.", ""], ["大盛りでお願いします", "ōmori de onegai shimasu", "Large, please.", ""], ["水で大丈夫です", "mizu de daijōbu desu", "Water is fine.", ""], ["はい、以上です", "hai, ijō desu", "Yes, that’s all.", ""], ["あと、ビールを一つお願いします", "ato, bīru o hitotsu onegai shimasu", "Also, one beer, please.", ""]], ""], ["Your food arrives", "Staff bring the dishes.", [["お待たせいたしました", "omatase itashimashita", "Thank you for waiting.", ""], ["ラーメンでございます", "rāmen de gozaimasu", "Here is your ramen.", "Very polite way to name the dish."], ["ごゆっくりどうぞ", "goyukkuri dōzo", "Please enjoy your meal.", "Literally “take your time”."]], [["ありがとうございます", "arigatō gozaimasu", "Thank you.", ""], ["いただきます", "itadakimasu", "(said before eating)", "Say it quietly to yourself or your table."]], ""], ["During the meal", "Staff may come to clear plates or check on you.", [["お下げしてもよろしいですか", "osage shite mo yoroshii desu ka", "May I take this away?", ""], ["お水、おかわりいかがですか", "omizu, okawari ikaga desu ka", "More water?", ""]], [["はい、お願いします", "hai, onegai shimasu", "Yes, please.", ""], ["まだ食べています", "mada tabete imasu", "I’m still eating.", ""], ["大丈夫です", "daijōbu desu", "I’m fine, thanks.", "A polite no."]], ""], ["Paying", "When you’re done, you ask for the bill or go to the till.", [["お会計はレジでお願いします", "okaikei wa reji de onegai shimasu", "Please pay at the till.", "Many places have you pay at the register by the door."], ["ご一緒でよろしいですか", "goissho de yoroshii desu ka", "Together, or separately?", "Literally “Is together all right?”"], ["三千円になります", "sanzen en ni narimasu", "That comes to 3,000 yen.", ""], ["お支払いはカードですか、現金ですか", "oshiharai wa kādo desu ka, genkin desu ka", "Card or cash?", ""]], [["お会計お願いします", "okaikei onegai shimasu", "The bill, please.", "Or make a small X with your index fingers."], ["別々でお願いします", "betsubetsu de onegai shimasu", "Separately, please.", ""], ["一緒でお願いします", "issho de onegai shimasu", "Together, please.", ""], ["カードでお願いします", "kādo de onegai shimasu", "By card, please.", ""], ["現金で", "genkin de", "In cash.", ""]], "There’s no tipping in Japan. Leaving extra money can cause confusion."], ["Leaving", "Staff thank you as you go.", [["ありがとうございました", "arigatō gozaimashita", "Thank you very much.", ""], ["またお越しくださいませ", "mata okoshi kudasaimase", "Please come again.", ""]], [["ごちそうさまでした", "gochisōsama deshita", "Thank you for the meal.", "The perfect thing to say on your way out."]], ""]]]];let scnI=store.get('scnI',0),scnStep=store.get('scnStep',0);
+function scnLine(l,who,k){const jp=l[0],isNote=jp.startsWith('(');return `<div class="scnline ${who}" data-k="${k}"><div class="st">${isNote?`<span class="se"><i>${esc(jp)}</i></span>`:`<span class="pj">${esc(jp)}</span>`}<div class="sr">${l[1]?esc(l[1])+' · ':''}<span class="se">${esc(l[2])}</span>${l[3]?' <span class="si">ⓘ</span>':''}</div>${l[3]?`<div class="sn" hidden>${esc(l[3])}</div>`:''}</div>${isNote?'':`<div class="sbtns"><button class="spk" data-say="${esc(jp)}" aria-label="Play">🔊</button><button class="sv" data-scnsave="${esc(jp)}|${esc(l[1])}|${esc(l[2])}" aria-label="Save to My words">＋</button></div>`}</div>`}
+const scnMore={};
+function scnList(lines,who,max){const key=scnStep+who,open=scnMore[key],shown=open?lines:lines.slice(0,max);return shown.map((l,i)=>scnLine(l,who,i)).join('')+(lines.length>max&&!open?`<button class="go scnmore" data-more="${key}">+ ${lines.length-max} more ${who==='staff'?'ways they may say it':'replies'}</button>`:'')}
+function renderScn(){const el=$('#ph-scn');if(!el)return;const S=SCN[scnI],R=S[3];scnStep=Math.min(scnStep,R.length-1);const st=R[scnStep];
+  el.innerHTML=`<div class="panel scnstep"><div class="scnhead"><b style="font-size:16px">${S[2]} ${esc(S[1])} <span class="muted small" style="font-weight:400">${scnStep+1} / ${R.length}</span></b><button class="btn ghost" id="scnPrac" style="padding:5px 12px">Practise</button></div>
+  <div class="scndots" role="tablist">${R.map((r,i)=>`<button data-scni="${i}" aria-current="${i===scnStep}" aria-label="Step ${i+1}: ${esc(r[0])}"></button>`).join('')}</div>
+  <h3>${esc(st[0])}</h3><p class="muted small" style="margin:0">${esc(st[1])}</p>
+  <div class="scnlab staff">THEY MAY SAY</div>${scnList(st[2],'staff',2)}
+  <div class="scnlab you">YOU CAN SAY</div>${scnList(st[3],'you',2)}
+  ${st[4]?`<details class="scntip"><summary style="cursor:pointer">💡 Tip</summary>${esc(st[4])}</details>`:''}
+  <div class="scnnav"><button class="btn ghost" id="scnPrev" ${scnStep===0?'disabled':''}>‹ Back</button><button class="btn" id="scnNext">${scnStep<R.length-1?'Next ›':'Start again'}</button></div></div>
+  <p class="muted small" style="margin:0;text-align:center">Swipe between steps. Tap a line with ⓘ for a note.</p>`;
+  $('#scnPrev').onclick=()=>scnGo(scnStep-1);$('#scnNext').onclick=()=>scnGo(scnStep<R.length-1?scnStep+1:0);$('#scnPrac').onclick=scnPractice;
+  el.querySelectorAll('[data-scni]').forEach(b=>b.onclick=()=>scnGo(+b.dataset.scni));
+  el.querySelectorAll('[data-more]').forEach(b=>b.onclick=()=>{scnMore[b.dataset.more]=1;renderScn()});
+  el.querySelectorAll('.scnline .st').forEach(t=>t.onclick=()=>{const n=t.querySelector('.sn');if(n)n.hidden=!n.hidden});
+  el.querySelectorAll('[data-scnsave]').forEach(b=>b.onclick=()=>{const [jp,ro,en]=b.dataset.scnsave.split('|');const id='p|'+jp;if(DECK[id]){toast('Already in My words.');return}DECK[id]={jp,kana:'',ro,en,added:Date.now(),due:Date.now(),ivl:0,ease:2.5,reps:0};saveDeck();b.textContent='✓';toast('Saved to My words.')})}
+function scnGo(i){scnStep=Math.max(0,Math.min(SCN[scnI][3].length-1,i));store.set('scnStep',scnStep);renderScn();window.scrollTo(0,0)}
+{let sx=null,sy=null;const el=$('#ph-scn');el.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+ el.addEventListener('touchend',e=>{if(sx===null)return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.6)scnGo(scnStep+(dx<0?1:-1))},{passive:true})}
+function scnPractice(){const S=SCN[scnI],R=S[3];const qs=[];const allYou=R.flatMap(r=>r[3]).filter(l=>!l[0].startsWith('('));
+  R.forEach(r=>{const you=r[3].filter(l=>!l[0].startsWith('('));if(!you.length)return;r[2].forEach(s=>{const right=you[Math.floor(Math.random()*you.length)];const others=allYou.filter(x=>!you.includes(x)).shuffled().slice(0,3);
+    qs.push({tag:r[0],sub:'',prompt:`<span style="font-family:var(--serif)">${esc(s[0])}</span><div class="muted" style="font-family:var(--sans);font-size:14px;margin-top:4px">${esc(s[2])}</div>`,opts:[right[0],...others.map(o=>o[0])].shuffled(),ans:right[0],serif:true,say:right[0],explain:`<b>${esc(right[0])}</b> ${esc(right[1])} · ${esc(right[2])}${you.length>1?`<br><span class="muted small">Also fine here: ${you.filter(x=>x!==right).map(x=>esc(x[0])).join(', ')}</span>`:''}`,upd:()=>{},pre:s[0]})})});
+  const pick=qs.shuffled().slice(0,10).sort((a,b)=>R.findIndex(r=>r[0]===a.tag)-R.findIndex(r=>r[0]===b.tag));
+  show('practice');setTimeout(()=>{qzRun(S[1]+' practice',pick,'scn-'+S[0]);if(pick[0])speak(pick[0].pre,'ja')},60)}
+window.renderScn=renderScn;if(!$('#ph-scn').hidden)renderScn();
 
 /* ---------- deck review ---------- */
 function sched(c,g){const now=Date.now();let ivl=c.ivl||0,ease=c.ease||2.5;
@@ -2405,7 +2459,7 @@ function qzNext(){const box=$('#qz');if(hq.i>=hq.qs.length){const best=store.get
     box.querySelectorAll('[data-qzx]').forEach(b=>b.onclick=qzClose);$('#qzAgain').onclick=()=>{const k=hq.bestKey;qzClose();HUB[k].go()};return}
   const q=hq.qs[hq.i];
   box.innerHTML=`<div class="wrtop"><span class="muted small">${esc(hq.title)} · ${hq.i+1} of ${hq.qs.length}${q.tag&&hq.title==='Daily mix'?` · ${esc(q.tag)}`:''}</span><button class="go" data-qzx>Stop</button></div>${q.sub?`<p class="muted" style="margin:4px 0 0;text-align:center">${q.sub}</p>`:''}<div class="qzq">${q.prompt}</div><div class="choices">${q.opts.map(o=>`<button data-o="${esc(o)}" style="${q.serif?'font-family:var(--serif);font-size:19px':''}">${esc(o)}</button>`).join('')}</div><div class="qzx"></div>`;
-  box.querySelector('[data-qzx]').onclick=qzClose;
+  box.querySelector('[data-qzx]').onclick=qzClose;if(q.pre&&hq.i>0)speak(q.pre,'ja');
   box.querySelectorAll('.choices button').forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.ans;box.querySelectorAll('.choices button').forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add('right')});if(!ok)b.classList.add('wrong');if(ok)hq.right++;q.upd(ok);if(q.say)speak(q.say,'ja');
     box.querySelector('.qzx').innerHTML=`<p style="margin:0">${q.explain}</p><div class="row" style="margin-top:10px"><button class="btn" data-next>${hq.i+1<hq.qs.length?'Next':'See score'}</button></div>`;
     const n=box.querySelector('[data-next]');n.onclick=()=>{hq.i++;qzNext()};try{n.focus({preventScroll:true})}catch(e){}})}
@@ -2427,6 +2481,7 @@ function dailyMix(){const R=()=>mkReply(weakFirst(RQ,x=>x[1],'rq').slice(0,4).sh
 function goQuiz(tab,fn){show(tab);setTimeout(fn,60)}
 const HUB={
  mix:{g:0,i:'混',t:'Daily mix',d:'10 questions from everything',go:()=>qzRun('Daily mix',dailyMix(),'mix')},
+ scn:{g:3,i:'食',t:'Restaurant role-play',d:'Hear the staff, pick your reply',st:()=>best('scn-restaurant'),go:()=>{SCN&&scnPractice()}},
  reply:{g:2,i:'返',t:'What do you say back?',d:'Pick the right reply',st:()=>best('reply'),go:()=>qzRun('What do you say back?',weakFirst(RQ,x=>x[1],'rq').slice(0,10).map(it=>mkReply(it,RQ)),'reply')},
  kana:{g:1,i:'あ',t:'Kana quiz',d:'Characters to romaji',st:()=>{const d=store.get('known',{});return `${Object.values(d).filter(n=>n>=5).length} learned`},go:()=>goQuiz('kana',()=>$('#quizBtn').click())},
  ct:{g:1,i:'挑',t:'Challenge test',d:'Mixed kana, sounds and look-alikes',st:()=>`best ${store.get('ctBest',0)} of 20`,go:()=>goQuiz('kana',()=>$('#ctBtn').click())},

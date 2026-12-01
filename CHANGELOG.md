@@ -4,6 +4,14 @@ Every change to Yomikata, newest first. Each version lists what was added, chang
 
 Versions before 1.2 weren't numbered when they were released. Their numbers (1.0 and 1.1) were assigned afterwards so the history reads in order.
 
+## 1.41 (1 December 2026)
+
+### Added
+- **Scenarios** in the Phrases tab, starting with **Restaurant**: a meal walked through in 12 steps, from walking in to leaving (greeting, how many people, where to sit, being seated, menu and water, calling the staff, ordering, questions about the order, food arriving, during the meal, paying, leaving).
+- Each step shows **They may say** (the usual line and its variations, such as いらっしゃいませ and 毎度ありがとうございます) and **You can say** (the possible replies, such as 一人です, 予約した田中です or もう少し待ってください), each with romaji, meaning, audio and a ＋ to save it. Tap a line with ⓘ for a note on when it’s used; extra variations and replies fold under “+ more”; some steps have a 💡 tip (no tipping in Japan, how counting people works).
+- Steps fit on one screen; move with Back and Next (pinned above the tab bar), the step dots, or by swiping.
+- **Practise** runs a role-play: the app says the staff’s line and you pick a suitable reply from four, in the order of the meal. It’s also in Quizzes as **Restaurant role-play**.
+
 ## 1.40 (1 December 2026)
 
 ### Added
