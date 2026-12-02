@@ -4,6 +4,17 @@ Every change to Yomikata, newest first. Each version lists what was added, chang
 
 Versions before 1.2 weren't numbered when they were released. Their numbers (1.0 and 1.1) were assigned afterwards so the history reads in order.
 
+## 1.43 (2 December 2026)
+
+### Added
+- **Counters guide** in Numbers, Counting things, split into five views:
+  - **Basics:** the two number sets side by side for 1 to 10 (つ with native numbers, 個 with いち, に, さん, and 人 for people), with when to use each and the safe fallback.
+  - **Which?:** 12 counters by what you’re counting, each with an emoji, an example sentence, romaji and audio; tap a counter to see it from 1 to 10. Also lists 頭, 足, 着, 軒 and 通 to recognise.
+  - **Sounds:** the sound-change rules grouped by the counter’s first sound (h, k, s, t, other) for 1, 3, 6, 8 and 10, with the changed readings in red and the rules in plain words.
+  - **Sentences:** where the number goes (thing, particle, number, verb), ordering, asking how many, and number の thing.
+  - **All 12:** the existing 1 to 10 grids, now with an example sentence for each counter.
+- **Counting quiz:** 7 reading questions (三本 → さんぼん, with look-alike readings as wrong answers) and 3 “which counter?” questions. In Numbers and in Quizzes.
+
 ## 1.42 (2 December 2026)
 
 ### Added

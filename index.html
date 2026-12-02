@@ -523,6 +523,33 @@ button,a,[role=button]{touch-action:manipulation;-webkit-tap-highlight-color:tra
 #scnOv .scnlist>button[aria-current="true"]{border-color:var(--ai);background:var(--ai-soft)}
 #scnOv .moresheet{max-height:85vh;overflow:auto}.scnlab{margin:8px 0 4px}.scnstep h3{margin:2px 0 0;font-size:18px}.scntip{font-size:13px;padding:6px 9px;margin-top:6px}.scnnav{margin-top:8px;position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 66px);background:var(--card);padding:8px 0 2px;z-index:2}
 #ph-scn .panel{padding:12px 14px}
+.cntseg{display:flex;width:100%;margin-bottom:10px}.cntseg button{flex:1;font-size:13px;padding-left:2px;padding-right:2px}
+.sgrp{border-top:1px solid var(--line);padding:8px 0}.sgrp:first-of-type{border-top:0}
+.sgrp .sh{font-size:14px;margin-bottom:4px}
+.schips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.schips button{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 1px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;min-width:0}
+.schips .sn{display:block;font-size:11px;color:var(--muted)}
+.schips .sk{display:block;font-family:var(--serif);font-size:clamp(10px,3.05vw,15px);letter-spacing:-.02em;white-space:nowrap;line-height:1.3}
+.schips button.chg .sk{color:var(--shu);font-weight:700}
+.schips .sr{display:block;font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv h3{margin:12px 0 4px;font-size:16px}.cv h3:first-child{margin-top:0}
+.cvt{width:100%;border-collapse:collapse;font-size:14px}
+.cvt th{font-size:12px;color:var(--muted);text-align:left;font-weight:600;padding:4px 4px;border-bottom:1px solid var(--line)}
+.cvt td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cvt button{border:0;background:none;padding:0;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.cvt .jk{font-family:var(--serif);font-size:17px;display:block;line-height:1.2}
+.cvt .ro{font-size:11px;color:var(--muted)}
+.cvt td.chg .jk{color:var(--shu);font-weight:700}
+.cvt td.n{color:var(--muted);font-size:13px;width:2em}
+.cwrow{display:grid;grid-template-columns:30px 1fr auto;gap:2px 10px;align-items:center;border-top:1px solid var(--line);padding:7px 0}
+.cwrow:first-of-type{border-top:0}
+.cwrow .em{font-size:22px;text-align:center}
+.cwrow .cc{font-family:var(--serif);font-size:24px;color:var(--ai);border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--card);cursor:pointer}
+.cwrow .exl{grid-column:2/4;font-size:13px}
+.cwrow .exl button{border:0;background:none;padding:0;font:inherit;font-family:var(--serif);font-size:15px;color:var(--ink);cursor:pointer}
+.cvex{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;background:var(--card)}
+.cvex button{border:0;background:none;padding:0;font:inherit;font-family:var(--serif);font-size:18px;color:var(--ink);cursor:pointer;text-align:left}
+.cvex div{font-size:13px;color:var(--muted)}
 /* Kana */
 .kgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;max-width:520px}
 .kgrid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -623,7 +650,7 @@ footer a{color:inherit}
 </head>
 <body>
 <header><div class="bar">
-  <div class="brand">読み方 <span class="ver">v1.42</span> <small>Yomikata · learn to read Japanese</small></div>
+  <div class="brand">読み方 <span class="ver">v1.43</span> <small>Yomikata · learn to read Japanese</small></div>
 </div></header>
 <nav class="tabbar" aria-label="Sections">
   <button data-tab="kana"><i>あ</i><span>Kana</span></button>
@@ -878,11 +905,14 @@ footer a{color:inherit}
   </div>
 
   <div class="panel" id="ns-cnt">
-    <h2>Counting things</h2>
-    <p>Like Chinese measure words (个, 张, 本), Japanese adds a counter after the number, and the counter depends on what you count. The word order is usually thing, particle, number: ペンを3本ください, “three pens, please.”</p>
-    <p><b>The pattern behind most changes:</b> counters starting with an h-sound (本, 匹, 杯) become p after 1, 6, 8 and 10, and b after 3. Counters starting with k or s (個, 回, 冊, 歳) shorten the number to いっ, はっ and じゅっ, and to ろっ before k.</p>
-    <div class="chips" id="cntChips"></div>
-    <div id="cntBox"></div>
+    <div class="row" style="justify-content:space-between;align-items:center;gap:8px"><h2 style="margin:0">Counting things</h2><button class="btn" id="cqBtn" style="padding:8px 14px">Counting quiz</button></div>
+    <p class="muted small" style="margin:4px 0 8px">The little word after a number is a <b>counter</b> (助数詞, josūshi), like Chinese measure words 个, 张 and 本.</p>
+    <div class="seg cntseg" role="group" aria-label="Counting guide"><button data-cv="basics" aria-pressed="true">Basics</button><button data-cv="which" aria-pressed="false">Which?</button><button data-cv="sound" aria-pressed="false">Sounds</button><button data-cv="use" aria-pressed="false">Sentences</button><button data-cv="all" aria-pressed="false">All 12</button></div>
+    <div id="cv-basics" class="cv"></div>
+    <div id="cv-which" class="cv" hidden></div>
+    <div id="cv-sound" class="cv" hidden></div>
+    <div id="cv-use" class="cv" hidden></div>
+    <div id="cv-all" class="cv" hidden><div class="chips" id="cntChips"></div><div id="cntBox"></div></div>
   </div>
 
   <div class="panel" id="ns-time">
@@ -1111,7 +1141,7 @@ footer a{color:inherit}
 </section>
 </main>
 
-<footer><b>Yomikata version 1.42.</b> Stroke order: <a href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, used under CC BY-SA 3.0. Everyday kanji ranking: kanji-frequency by Dmitry Shpika (CC BY 4.0) and FrequencyWords by Hermit Dave. Dictionary data: JMdict and KANJIDIC2 by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, used under CC BY-SA 4.0, via jmdict-simplified. Audio uses your device’s built-in voices.</footer>
+<footer><b>Yomikata version 1.43.</b> Stroke order: <a href="https://kanjivg.tagaini.net">KanjiVG</a> by Ulrich Apel, used under CC BY-SA 3.0. Everyday kanji ranking: kanji-frequency by Dmitry Shpika (CC BY 4.0) and FrequencyWords by Hermit Dave. Dictionary data: JMdict and KANJIDIC2 by the <a href="https://www.edrdg.org/">Electronic Dictionary Research and Development Group</a>, used under CC BY-SA 4.0, via jmdict-simplified. Audio uses your device’s built-in voices.</footer>
 
 <div class="overlay" id="overlay" hidden><div class="sheet" role="dialog" aria-modal="true" id="sheet"></div></div>
 <div class="toast" id="toast" hidden></div>
@@ -1139,7 +1169,7 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 Object.defineProperty(Array.prototype,'shuffled',{value:function(){for(let i=this.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=this[i];this[i]=this[j];this[j]=t}return this}});
-const PFX='yk:',APPVER='1.42';
+const PFX='yk:',APPVER='1.43';
 const ymd=(t=new Date())=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 const ACT=new Set(['deck','plan','gram','known','ffScore','enScore','lsHist','act']);
 const store={get(k,d){try{const v=localStorage.getItem(PFX+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(PFX+k,JSON.stringify(v))}catch(e){}
@@ -1649,10 +1679,9 @@ function renderCnt(){
   const c=CNT.find(x=>x.id===cntSel);
   $('#cntBox').innerHTML=`<h3><span style="font-family:var(--serif);font-size:24px">${c.c}</span> ${esc(c.name)}</h3><p style="margin:0">For ${esc(c.things)}.</p><p class="gcn">Chinese: ${esc(c.cn)}</p><p><b>Rule:</b> ${esc(c.rule)}</p>
   <div class="numgrid">${c.f.map((r,i)=>{const n=i+1,irr=c.v?(r!==N1[n===10?0:n]+c.v[0]&&!(n===10&&r==='じゅう'+c.v[0])):false;return numBtn(n,c.kj?c.kj[i]:n+c.c,r,irr||(c.id==='tsu')||(c.id==='nin'&&n<3)||(c.id==='nin'&&n===4))}).join('')}${numBtn('how many?','何'+(c.id==='tsu'?'':c.c),c.q,false)}</div>
-  ${c.alt?`<p class="muted small" style="margin-top:8px">Also heard: ${Object.entries(c.alt).map(([n,a])=>`${n}: ${a.join(', ')}`).join('; ')}.</p>`:''}`;
+  ${c.alt?`<p class="muted small" style="margin-top:8px">Also heard: ${Object.entries(c.alt).map(([n,a])=>`${n}: ${a.join(', ')}`).join('; ')}.</p>`:''}${CEX&&CEX[c.id]?`<div class="cvex"><button data-say="${CEX[c.id][1]}">${CEX[c.id][0]}</button><div>${CEX[c.id][2]} · ${CEX[c.id][3]}</div></div>`:''}`;
 }
 $('#cntChips').onclick=e=>{const b=e.target.closest('[data-cnt]');if(b){cntSel=b.dataset.cnt;renderCnt()}};
-renderCnt();
 
 const HOUR=['','いちじ','にじ','さんじ','よじ','ごじ','ろくじ','しちじ','はちじ','くじ','じゅうじ','じゅういちじ','じゅうにじ'];
 const PUN=['','いっぷん','にふん','さんぷん','よんぷん','ごふん','ろっぷん','ななふん','はっぷん','きゅうふん'];
@@ -1705,6 +1734,62 @@ function nqNext(){const box=$('#numQuiz');box.hidden=false;
   box.scrollIntoView({block:'nearest'});
 }
 
+
+
+/* ---------- counters guide ---------- */
+const CEX={"tsu": ["りんごを三つください", "りんごをみっつください", "ringo o mittsu kudasai", "Three apples, please."], "nin": ["二人です", "ふたりです", "futari desu", "Two people. (at a restaurant)"], "hon": ["ペンを一本貸してください", "ぺんをいっぽんかしてください", "pen o ippon kashite kudasai", "Could you lend me a pen?"], "mai": ["切符を二枚ください", "きっぷをにまいください", "kippu o nimai kudasai", "Two tickets, please."], "hiki": ["猫が三匹います", "ねこがさんびきいます", "neko ga sanbiki imasu", "There are three cats."], "ko": ["卵を六個買いました", "たまごをろっこかいました", "tamago o rokko kaimashita", "I bought six eggs."], "satsu": ["本を一冊読みました", "ほんをいっさつよみました", "hon o issatsu yomimashita", "I read one book."], "hai": ["コーヒーをもう一杯ください", "こーひーをもういっぱいください", "kōhī o mō ippai kudasai", "One more coffee, please."], "dai": ["車が二台あります", "くるまがにだいあります", "kuruma ga nidai arimasu", "There are two cars."], "sai": ["私は三十歳です", "わたしはさんじゅっさいです", "watashi wa sanjussai desu", "I’m thirty."], "kai": ["日本に三回行きました", "にほんにさんかいいきました", "Nihon ni sankai ikimashita", "I’ve been to Japan three times."], "kaif": ["トイレは二階です", "といれはにかいです", "toire wa nikai desu", "The toilet is on the second floor."]},CWHICH=[["🧑", "People", "nin"], ["🍎", "Anything, or not sure", "tsu"], ["🥚", "Small objects", "ko"], ["✏️", "Long, thin things", "hon"], ["📄", "Flat things", "mai"], ["📚", "Books", "satsu"], ["🐈", "Small animals", "hiki"], ["☕", "Cups and bowls", "hai"], ["🚗", "Machines and vehicles", "dai"], ["🎂", "Age", "sai"], ["🔁", "Times", "kai"], ["🏢", "Floors", "kaif"]],CQI=[["✏️", "pens", "hon"], ["🌂", "umbrellas", "hon"], ["🍾", "bottles", "hon"], ["📄", "sheets of paper", "mai"], ["🎫", "tickets", "mai"], ["👕", "shirts", "mai"], ["🐈", "cats", "hiki"], ["🐟", "fish", "hiki"], ["📚", "books", "satsu"], ["📓", "notebooks", "satsu"], ["🚗", "cars", "dai"], ["💻", "computers", "dai"], ["🥚", "eggs", "ko"], ["🍬", "sweets", "ko"], ["🧑", "people", "nin"], ["☕", "cups of coffee", "hai"], ["🍚", "bowls of rice", "hai"], ["🏢", "floors of a building", "kaif"], ["🔁", "times something happens", "kai"], ["🎂", "years of age", "sai"]];
+let cView=store.get('cv','basics');
+const NUMK=n=>n===10?'十':NK[n];
+function cvTile(k,cls){return `<td class="${cls||''}"><button data-say="${k}"><span class="jk">${k}</span><span class="ro">${romaji(k)}</span></button></td>`}
+function renderCv(){$$('[data-cv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cv===cView));['basics','which','sound','use','all'].forEach(v=>$('#cv-'+v).hidden=v!==cView);
+ const T=id=>CNT.find(c=>c.id===id);
+ if(cView==='basics'){const ts=T('tsu'),ko=T('ko'),nin=T('nin');
+  $('#cv-basics').innerHTML=`<h3>Two ways to say the numbers</h3><p style="margin:0 0 6px">Japanese has two number sets, and the counter decides which one you use.</p>
+  <table class="cvt"><tr><th></th><th>つ <span style="font-weight:400">(native numbers)</span></th><th>個 <span style="font-weight:400">(いち, に, さん)</span></th><th>人 <span style="font-weight:400">people</span></th></tr>
+  ${[...Array(10)].map((_,i)=>`<tr><td class="n">${i+1}</td>${cvTile(ts.f[i],'chg')}${cvTile(ko.f[i],[0,5,7,9].includes(i)?'chg':'')}${cvTile(nin.f[i],i<2||i===3?'chg':'')}</tr>`).join('')}</table>
+  <h3>When to use which</h3>
+  <p style="margin:0"><b>つ</b> works for almost anything, even ideas and questions, but only up to 10. From 11 you just say the number: 十一 (じゅういち).</p>
+  <p style="margin:6px 0 0"><b>個</b> is for small, solid things like eggs, sweets and apples, and keeps going past 10: 十二個 (じゅうにこ).</p>
+  <p style="margin:6px 0 0"><b>人</b> is only for people. 1 and 2 are special: ひとり, ふたり.</p>
+  <p class="muted small" style="margin:8px 0 0">Not sure which counter? Use つ for things and 人 for people. りんごを三つ and りんごを三個 both mean three apples.</p>`}
+ else if(cView==='which'){$('#cv-which').innerHTML=`<p style="margin:0 0 4px">Pick by what you’re counting. Tap a counter to see it from 1 to 10.</p>`+CWHICH.map(([em,lab,id])=>{const c=T(id),e=CEX[id];return `<div class="cwrow"><span class="em">${em}</span><span><b>${esc(lab)}</b><br><span class="muted small">${esc(c.things)}</span></span><button class="cc" data-cgo="${id}" aria-label="${c.c}: see 1 to 10">${c.c}</button><div class="exl"><button data-say="${esc(e[1])}">${esc(e[0])}</button> <span class="muted">${esc(e[2])} · ${esc(e[3])}</span></div></div>`}).join('')+
+  `<h3>Good to recognise</h3><p class="muted small" style="margin:0">頭 (とう) large animals, 足 (そく) pairs of shoes and socks, 着 (ちゃく) suits and dresses, 軒 (けん) houses and shops, 通 (つう) letters and emails.</p>`}
+ else if(cView==='sound'){const grp=(lab,ex,cells,chg)=>`<div class="sgrp"><div class="sh"><b>${lab}</b> <span class="muted small">${ex}</span></div><div class="schips">${cells.map((k,i)=>`<button class="${chg[i]?'chg':''}" data-say="${k}"><span class="sn">${[1,3,6,8,10][i]}</span><span class="sk">${k}</span><span class="sr">${romaji(k)}</span></button>`).join('')}</div></div>`;
+  $('#cv-sound').innerHTML=`<p style="margin:0 0 4px">The changes follow the first sound of the counter. Only 1, 3, 6, 8 and 10 ever change; red shows what changed.</p>
+  ${grp('Starts with h','本 匹 杯 分',['いっぽん','さんぼん','ろっぽん','はっぽん','じゅっぽん'],[1,1,1,1,1])}
+  ${grp('Starts with k','個 回 階',['いっこ','さんこ','ろっこ','はっこ','じゅっこ'],[1,0,1,1,1])}
+  ${grp('Starts with s','冊 歳',['いっさつ','さんさつ','ろくさつ','はっさつ','じゅっさつ'],[1,0,0,1,1])}
+  ${grp('Starts with t','頭 通',['いっとう','さんとう','ろくとう','はっとう','じゅっとう'],[1,0,0,1,1])}
+  ${grp('Anything else','枚 台 人',['いちまい','さんまい','ろくまい','はちまい','じゅうまい'],[0,0,0,0,0])}
+  <h3>The rules in plain words</h3>
+  <p style="margin:0"><b>1, 8 and 10 shrink</b> before k, s, t and h: いち becomes いっ, はち becomes はっ, じゅう becomes じゅっ. The small っ is a tiny pause.</p>
+  <p style="margin:6px 0 0"><b>6 shrinks too</b>, but only before k and h: ろっこ, ろっぽん.</p>
+  <p style="margin:6px 0 0"><b>h turns into p</b> after a shrunk number (いっぽん), and into <b>b after 3</b> (さんぼん). 何 also takes b: なんぼん.</p>
+  <p style="margin:6px 0 0"><b>Everything else is regular:</b> number + counter.</p>
+  <p class="muted small" style="margin:8px 0 0">It’s like “a apple” becoming “an apple” in English: the sounds bend so they’re easier to say.</p>`}
+ else if(cView==='use'){const ex=(j,k,r,e)=>`<div class="cvex"><button data-say="${k}">${j}</button><div>${r} · ${e}</div></div>`;
+  $('#cv-use').innerHTML=`<h3>1. Thing, particle, number, verb</h3><p style="margin:0">The usual order. Unlike Chinese 三只猫, the number comes after the thing.</p>
+  ${ex('猫が<b>二匹</b>います','ねこがにひきいます','neko ga nihiki imasu','There are two cats.')}${ex('りんごを<b>三つ</b>買いました','りんごをみっつかいました','ringo o mittsu kaimashita','I bought three apples.')}
+  <h3>2. Ordering</h3>${ex('これを<b>二つ</b>ください','これをふたつください','kore o futatsu kudasai','Two of these, please.')}${ex('ビールを<b>一杯</b>お願いします','びーるをいっぱいおねがいします','bīru o ippai onegai shimasu','One beer, please.')}
+  <h3>3. Asking how many</h3><p style="margin:0">何 + counter, or いくつ for つ things.</p>
+  ${ex('何人ですか','なんにんですか','nannin desu ka','How many people?')}${ex('いくつありますか','いくつありますか','ikutsu arimasu ka','How many are there?')}${ex('何本ありますか','なんぼんありますか','nanbon arimasu ka','How many (bottles) are there?')}
+  <h3>4. Number の thing</h3><p style="margin:0">Also correct, more common in writing.</p>${ex('<b>三冊</b>の本','さんさつのほん','sansatsu no hon','three books')}`}
+ else renderCnt()}
+$$('[data-cv]').forEach(b=>b.onclick=()=>{cView=b.dataset.cv;store.set('cv',cView);renderCv()});
+$('#cv-which').addEventListener('click',e=>{const b=e.target.closest('[data-cgo]');if(!b)return;cntSel=b.dataset.cgo;cView='all';store.set('cv','all');renderCv();$('#ns-cnt').scrollIntoView({block:'start'})});
+/* counting quiz */
+function cqReadQ(){const pool=CNT.filter(c=>c.id!=='kaif');const c=pool[Math.floor(Math.random()*pool.length)];const n=Math.random()<.7?[1,3,6,8,10][Math.floor(Math.random()*5)]:[2,4,5,7,9][Math.floor(Math.random()*5)];
+  const ans=c.f[n-1],ok=new Set([ans,...((c.alt||{})[n]||[])]);const full=n===10?'じゅう':N1[n],sh={1:'いっ',6:'ろっ',8:'はっ',10:'じゅっ'}[n]||full;
+  let cand=[];if(c.v)c.v.forEach(v=>{cand.push(full+v,sh+v)});else cand.push(full+(c.id==='tsu'?'つ':'にん'));
+  [n-1,n+1].filter(x=>x>=1&&x<=10).forEach(x=>cand.push(c.f[x-1]));if(c.id!=='tsu')cand.push(CNT[0].f[n-1]);
+  const d=[...new Set(cand)].filter(x=>!ok.has(x)).shuffled().slice(0,3);const it=CQI.find(q=>q[2]===c.id)||['','',''];
+  return {tag:'Reading',sub:`${it[0]} ${esc(it[1]||c.things.split(',')[0])}`,prompt:`${NUMK(n)}${c.id==='tsu'?(n===10?'':'つ'):c.c}`,opts:[ans,...d].shuffled(),ans,serif:true,say:ans,explain:`<b>${esc(ans)}</b> ${esc(romaji(ans))}. ${esc(c.rule)}`,upd:ok2=>qupd('cq',c.id+n,ok2)}}
+function cqWhichQ(){const it=CQI[Math.floor(Math.random()*CQI.length)];const c=CNT.find(x=>x.id===it[2]);const bad=new Set([c.c]);if(c.id==='ko')bad.add('つ');if(c.id==='kai'||c.id==='kaif'){bad.add('回');bad.add('階')}
+  const d=CNT.map(x=>x.id==='tsu'?'つ':x.c).filter(x=>!bad.has(x)).shuffled().slice(0,3);
+  return {tag:'Which counter',sub:'Which counter do you use for…',prompt:`${it[0]} <span style="font-family:var(--sans);font-size:22px">${esc(it[1])}</span>`,opts:[c.c,...d].shuffled(),ans:c.c,serif:true,say:'',explain:`<b>${c.c}</b> is for ${esc(c.things)}. ${esc(CEX[c.id][0])}: ${esc(CEX[c.id][3])}`,upd:ok2=>qupd('cqw',it[2],ok2)}}
+function countQuiz(){const qs=[...Array(7)].map(cqReadQ).concat([...Array(3)].map(cqWhichQ)).shuffled();show('practice');setTimeout(()=>qzRun('Counting quiz',qs,'count'),60)}
+$('#cqBtn').onclick=countQuiz;
+renderCv();
 
 /* ---------- phrasebook ---------- */
 const SIT=[
@@ -2505,6 +2590,7 @@ const HUB={
  vf:{g:2,i:'活',t:'Verb forms quiz',d:'Polite, negative, past and more',go:()=>goQuiz('grammar',()=>{setGv('verbs',true);$('#vbQuizBtn').click()})},
  vp:{g:2,i:'開',t:'Verb pairs quiz',d:'By itself or by someone',st:()=>{const d=store.get('vpq',{});return `${Object.values(d).filter(n=>n>=5).length} of 16 gold`},go:()=>goQuiz('grammar',()=>{setGv('verbs',true);vpzStart()})},
  mc:{g:3,i:'語',t:'Common words',d:'Word meanings, by rank',go:()=>goQuiz('words',()=>{setWm('common');mcStart()})},
+ cq:{g:3,i:'個',t:'Counting quiz',d:'Counter readings and which to use',st:()=>best('count'),go:()=>countQuiz()},
  num:{g:3,i:'数',t:'Numbers quiz',d:'Prices, times, counting',go:()=>goQuiz('numbers',()=>$('#numQuizBtn').click())},
  my:{g:3,i:'復',t:'My words review',d:'Your saved words, when due',st:()=>{const n=Object.values(DECK).filter(c=>c.due<=Date.now()).length;return n?`${n} due`:'nothing due'},go:()=>{setPt('my');setTimeout(()=>{if(!$('#dStart').disabled)$('#dStart').click()},60)}},
  ls:{g:3,i:'聴',t:'Listening',d:'Hear a sentence, pick the meaning',go:()=>{setPt('ls')}},
